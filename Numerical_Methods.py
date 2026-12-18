@@ -1,4 +1,4 @@
-import math
+import cmath
 
 MAX_ITERATIONS = 200
 tol = 1e-9
@@ -68,10 +68,10 @@ def muller(u, v, w, f):
         s_1, s_2 = (f(v) - f(u)) / h_1, (f(w) - f(v)) / h_2
         A = (s_2 - s_1) / (h_1 + h_2)
         B = s_2 + h_2 * A
-        D = math.sqrt(B * B - 4 * A * f(w))
-        E = B + D if D > 0 else B - D
+        D = cmath.sqrt(B * B - 4 * A * f(w))
+        E = max((B+D, B-D), key=abs)
         p = w - 2 * f(w) / E
-        if abs(w) < tol: return w, i
+        if f(p) == 0 or abs(p - w) < tol: return w, i
         u, v, w = v, w, p
 
     raise RuntimeError("Iteration limit reached")
