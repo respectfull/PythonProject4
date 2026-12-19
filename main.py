@@ -1,9 +1,9 @@
 import csv
 
-import task_1
+from tasks import task_1, task_2
 
 if __name__ == "__main__":
-    rows = task_1.run()
+    rows = task_1.run() + task_2.run()
     fields = ["problem", "method", "approximation", "iterations", "final_step", "residual", "status"]
 
     with open("results.csv", "w", newline="", encoding="utf-8") as file:
