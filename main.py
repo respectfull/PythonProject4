@@ -1,7 +1,7 @@
 import csv
 from pathlib import Path
 
-from tasks import task_1, task_2
+from tasks import task_1, task_2, task_3, task_4
 from plots.plot import plot_problem
 
 if __name__ == "__main__":
@@ -9,7 +9,7 @@ if __name__ == "__main__":
     output_dir.mkdir(parents=True, exist_ok=True)
 
     rows = []
-    for name, mod in [("P1", task_1), ("P2", task_2)]:
+    for name, mod in [("P1", task_1), ("P2", task_2), ("P3", task_3), ("P4", task_4)]:
         r, traces = mod.run()
         rows += r
         plot_problem(
