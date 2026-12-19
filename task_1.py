@@ -1,4 +1,4 @@
-from tests.Numerical_Methods_test import bisection, false_position, fixed_point, Newton_Raphson, secant, muller
+from Numerical_Methods import bisection, false_position, fixed_point, Newton_Raphson, secant, muller
 from row_maker import make_row
 
 f = lambda x: pow(x, 3) - 7 * pow(x, 2) + 20 * x - 24
@@ -13,7 +13,7 @@ def run():
     rows = []
     rows.append(make_row("P1", "Bisection", f, bisection(a, b, f)))
     rows.append(make_row("P1", "False position", f, false_position(f, a, b)))
-    rows.append(make_row("P1", "Fixed point", f, fixed_point(g, x_0)))
+    rows.append(make_row("P1", "Fixed point", f, fixed_point(f, g, x_0)))
     rows.append(make_row("P1", "Newton-Raphson", f, Newton_Raphson(f, f_der, x_0)))
     rows.append(make_row("P1", "Secant", f, secant(f, a, b)))
     rows.append(make_row("P1", "Muller_1", f, muller(a, (a + b) / 2, b, f)))

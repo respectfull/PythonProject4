@@ -1,4 +1,5 @@
 import cmath
+import math
 
 MAX_ITERATIONS = 200
 tol = 1e-9
@@ -29,32 +30,39 @@ def false_position(f, a, b):
     if fb == 0: return b, 0, None, "converged"
     if fa * fb > 0: return a, 0, None, "no_bracket"
     previous = None
+    step = None
     for i in range(1, MAX_ITERATIONS + 1):
         p = b - fb*(b-a)/(fb-fa)
         fp = f(p)
         step = None if previous is None else abs(p - previous)
-        if fp == 0 or (previous is not None and step < tol):
+        if fp == 0 or (step is not None and step < tol):
             return p, i, step, "converged"
         if fa * fp > 0:
             a, fa = p, fp
         else:
             b, fb = p, fp
-            previous = p
+        previous = p
     return p, MAX_ITERATIONS, step, "max_iter"
 
-def fixed_point(g, x_0):
-    x = x_0
-    if g(x) == 0: return x, 0, None, "converged"
+def fixed_point(f, g, x0, tol=1e-9, max_iter=200):
+    x = x0
+    if f(x) == 0: return x, 0, None, "converged"
     step = None
-    for i in range(1, MAX_ITERATIONS + 1):
+    for i in range(1, max_iter + 1):
         try:
             p = g(x)
-            step = None if x is None else abs(p - x)
         except OverflowError:
-            return p, i, step, "overflow"
-        if g(p) == 0 or step < tol: return p, i, step, "converged"
+            return x, i, step, "diverged"
+        except ZeroDivisionError:
+            return x, i, step, "failed"
+
+        step = abs(p - x)
+        if not math.isfinite(p) or abs(p) > 1e12:
+            return p, i, step, "diverged"
+        if f(p) == 0 or step < tol:
+            return p, i, step, "converged"
         x = p
-    return x, MAX_ITERATIONS, step, "max_iter"
+    return x, max_iter, step, "max_iter"
 
 def Newton_Raphson(f, f_der, x_0):
     if f(x_0) == 0: return x_0, 0, None, "converged"
