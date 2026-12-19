@@ -10,16 +10,37 @@ x_0 = 4.2
 u, v, w = 4, 5, 6
 
 def run():
-    rows = []
-    rows.append(make_row("P1", "Bisection", f, bisection(a, b, f)))
-    rows.append(make_row("P1", "False position", f, false_position(f, a, b)))
-    rows.append(make_row("P1", "Fixed point", f, fixed_point(f, g, x_0)))
-    rows.append(make_row("P1", "Newton-Raphson", f, Newton_Raphson(f, f_der, x_0)))
-    rows.append(make_row("P1", "Secant", f, secant(f, a, b)))
-    rows.append(make_row("P1", "Muller_1", f, muller(a, (a + b) / 2, b, f)))
-    rows.append(make_row("P1", "Muller_2", f, muller(u, v, w, f)))
+    rows, traces = [], {}
 
-    return rows
+    t = []
+    rows.append(make_row("P1", "Bisection", f, bisection(a, b, f, t)))
+    traces["Bisection"] = t
+
+    t = []
+    rows.append(make_row("P1", "False position", f, false_position(f, a, b, t)))
+    traces["False position"] = t
+
+    t = []
+    rows.append(make_row("P1", "Fixed point", f, fixed_point(f, g, x_0, t)))
+    traces["Fixed point"] = t
+
+    t = []
+    rows.append(make_row("P1", "Newton-Raphson", f, Newton_Raphson(f, f_der, x_0, t)))
+    traces["Newton-Raphson"] = t
+
+    t = []
+    rows.append(make_row("P1", "Secant", f, secant(f, a, b, t)))
+    traces["Secant"] = t
+
+    t = []
+    rows.append(make_row("P1", "Muller_1", f, muller(a, (a + b) / 2, b, f, t)))
+    traces["Muller 1"] = t
+
+    t = []
+    rows.append(make_row("P1", "Muller_2", f, muller(u, v, w, f, t)))
+    traces["Muller 2"] = t
+
+    return rows, traces
 
 
 
